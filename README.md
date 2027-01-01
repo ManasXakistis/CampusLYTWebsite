@@ -21,13 +21,33 @@ Click a Play button before the link is set and the page says the link is not add
 
 - Home, Features, About, News, Contact, Privacy, Terms, Guidelines, Delete account.
 - News stories and up/down reactions.
-- Contact and account-deletion forms, available to signed-in users and saved in PostgreSQL with the verified account ID.
+- Contact and account-deletion forms, available to users signed in with Google and saved in PostgreSQL with the verified account ID.
 - The preview demo: splash, restore, chats, Explore, groups, profile, news. Chats stay in the browser only.
 
 ## What does not work (on purpose)
 
 - Play Store buttons, until you add the URL below.
-- Real Google sign-in, real student accounts, real messages to other people, and Google Drive backup. Those belong to the mobile app. The preview only looks like those screens.
+- Student accounts, real messages to other people, and Google Drive backup. Those belong to the mobile app. The preview only looks like those screens; website Google sign-in is only for contact and account-deletion submissions.
+
+## Configure Google sign-in on Vercel
+
+Add these server-side environment variables to the Vercel project:
+
+| Variable | Value |
+| --- | --- |
+| `DATABASE_URL` | Your Aiven PostgreSQL connection URI |
+| `GOOGLE_CLIENT_ID` | OAuth client ID from Google Cloud |
+| `GOOGLE_CLIENT_SECRET` | OAuth client secret from Google Cloud |
+| `BETTER_AUTH_URL` | The deployed site's public origin, such as `https://campus-lyt-website.vercel.app` |
+| `BETTER_AUTH_SECRET` | A strong, randomly generated secret |
+
+In the Google OAuth client settings, add this authorized redirect URI, replacing the domain with the exact value used for `BETTER_AUTH_URL`:
+
+```text
+https://campus-lyt-website.vercel.app/api/auth/callback/google
+```
+
+Keep the variables server-side (do not prefix them with `VITE_`). Save them in Vercel's **Production** environment and redeploy.
 
 ## Add your Play Store link
 
