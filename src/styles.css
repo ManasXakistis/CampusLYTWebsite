@@ -1,0 +1,155 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ink: #16132b;
+  --color-navy: #0e0b1c;
+  --color-navy-2: #1a1533;
+  --color-violet: #7c5cff;
+  --color-violet-deep: #5b3ff0;
+  --color-cream: #f7f4ee;
+  --color-paper: #fffdf8;
+  --color-muted: #6d6888;
+  --color-line: #e4deef;
+  --color-marker: #ffd84d;
+  --color-danger: #e23b4a;
+  --color-good: #1fa971;
+  --font-display: "Bricolage Grotesque", "Segoe UI", sans-serif;
+  --font-sans: "Hanken Grotesk", "Segoe UI", sans-serif;
+  --font-hand: "Caveat", cursive;
+}
+
+@layer base {
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100dvh;
+    background: var(--color-cream);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    overflow-x: clip;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    letter-spacing: -0.03em;
+  }
+
+  ::selection {
+    background: var(--color-marker);
+    color: var(--color-ink);
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-violet);
+    outline-offset: 3px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* In-app shell. Tokens flip with .lyt-dark so one stylesheet covers both themes. */
+.lyt-app {
+  --lyt-bg: #f3f1f8;
+  --lyt-card: #ffffff;
+  --lyt-text: #16132b;
+  --lyt-muted: #6e6a86;
+  --lyt-line: #e7e3f1;
+  --lyt-soft: #f7f5fb;
+  --lyt-mine: #7c5cff;
+  background: var(--lyt-bg);
+  color: var(--lyt-text);
+  min-height: 100dvh;
+}
+
+.lyt-app.lyt-dark {
+  --lyt-bg: #100e1a;
+  --lyt-card: #1c1830;
+  --lyt-text: #f4eee2;
+  --lyt-muted: #b7b3cc;
+  --lyt-line: #2e2948;
+  --lyt-soft: #161326;
+  --lyt-mine: #8b74ff;
+}
+
+.lyt-card {
+  background: var(--lyt-card);
+  border: 1px solid var(--lyt-line);
+  border-radius: 1.25rem;
+}
+
+.lyt-chip {
+  border: 1px solid var(--lyt-line);
+  background: var(--lyt-card);
+  color: var(--lyt-text);
+  border-radius: 999px;
+  padding: 0.4rem 0.85rem;
+  font-size: 0.8125rem;
+  font-weight: 650;
+  white-space: nowrap;
+}
+
+.lyt-chip[data-on="true"] {
+  background: #ece6ff;
+  color: #5b3ff0;
+  border-color: transparent;
+}
+
+.lyt-dark .lyt-chip[data-on="true"] {
+  background: #2a2350;
+  color: #d9d0ff;
+}
+
+.lyt-input {
+  width: 100%;
+  border-radius: 0.9rem;
+  border: 1px solid var(--lyt-line);
+  background: var(--lyt-soft);
+  color: var(--lyt-text);
+  padding: 0.75rem 0.9rem;
+  font: inherit;
+}
+
+.lyt-input:focus {
+  outline: none;
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-violet) 35%, transparent);
+}
+
+.wave {
+  display: block;
+  width: 100%;
+  height: 88px;
+}
+
+.ticker {
+  display: flex;
+  gap: 2rem;
+  width: max-content;
+  animation: ticker 36s linear infinite;
+}
+
+@keyframes ticker {
+  to {
+    transform: translateX(-50%);
+  }
+}

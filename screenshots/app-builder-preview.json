@@ -1,0 +1,38 @@
+{
+  "url": "http://127.0.0.1:8080/",
+  "viewports": {
+    "desktop": {
+      "width": 1280,
+      "height": 800,
+      "status": 200,
+      "title": "CampusLYT",
+      "hasCanvas": false,
+      "bodyTextLen": 3639,
+      "bodyTextHash": "411ad331a7fd936a3748b279245fec27bc504f5628197b804aed05e14084083b",
+      "bodyTextPrefix": "CampusLYT Features News About Contact Preview CampusLYT Enjoy yo",
+      "horizontalOverflow": false,
+      "consoleErrors": [
+        "Failed to load resource: net::ERR_BLOCKED_BY_RESPONSE.NotSameOrigin"
+      ],
+      "pageErrors": [],
+      "screenshot": "/workspace/screenshots/app-builder-preview.png"
+    },
+    "mobile": {
+      "width": 390,
+      "height": 844,
+      "status": 200,
+      "title": "CampusLYT",
+      "hasCanvas": false,
+      "bodyTextLen": 3603,
+      "bodyTextHash": "f60deb37a4e5202e2dbb08562a8489c5988877eaf4ca40ad1a84e6c262753953",
+      "bodyTextPrefix": "CampusLYT Preview CampusLYT Enjoy your life Stay anonymous. Find",
+      "horizontalOverflow": false,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "screenshot": "/workspace/screenshots/app-builder-preview-mobile.png"
+    }
+  },
+  "brandWarnings": [],
+  "authWarnings": [],
+  "verdictFile": "/workspace/screenshots/app-builder-preview.json"
+}

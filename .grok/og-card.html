@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<style>
+  @font-face {
+    font-family: "Bricolage Grotesque";
+    src: url("fonts/Bricolage-Grotesque-700.woff2") format("woff2");
+    font-weight: 700 800;
+    font-style: normal;
+    font-display: block;
+  }
+  @font-face {
+    font-family: "Hanken Grotesk";
+    src: url("fonts/Hanken-Grotesk-500.woff2") format("woff2");
+    font-weight: 500 700;
+    font-style: normal;
+    font-display: block;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body {
+    width: 1200px;
+    height: 630px;
+    overflow: hidden;
+    background: #0E0B1C;
+  }
+  .card {
+    width: 1200px;
+    height: 630px;
+    position: relative;
+    overflow: hidden;
+    background:
+      radial-gradient(520px 340px at 50% 42%, rgba(124, 92, 255, 0.38), transparent 68%),
+      radial-gradient(280px 180px at 78% 78%, rgba(255, 216, 77, 0.16), transparent 70%),
+      radial-gradient(240px 200px at 16% 70%, rgba(124, 92, 255, 0.22), transparent 72%),
+      #0E0B1C;
+  }
+  .grain {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.18;
+    background-image: url("data:image/logo+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='140' height='140'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)' opacity='0.55'/></svg>");
+    mix-blend-mode: overlay;
+  }
+  .spark {
+    position: absolute;
+    width: 6px;
+    height: 6px;
+    background: #F4EEE2;
+    border-radius: 50%;
+    box-shadow: 0 0 10px rgba(244, 238, 226, 0.7);
+  }
+  .skyline {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 148px;
+    pointer-events: none;
+  }
+  .lockup {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding-bottom: 36px;
+  }
+  .eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-family: "Hanken Grotesk", sans-serif;
+    font-weight: 600;
+    font-size: 15px;
+    letter-spacing: 0.34em;
+    text-transform: uppercase;
+    color: rgba(244, 238, 226, 0.78);
+    margin-bottom: 18px;
+  }
+  .eyebrow i {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #FFD84D;
+    display: block;
+  }
+  .mark { width: 92px; height: 92px; margin-bottom: 18px; filter: drop-shadow(0 0 18px rgba(124, 92, 255, 0.55)); }
+  .word {
+    font-family: "Bricolage Grotesque", sans-serif;
+    font-weight: 800;
+    font-size: 92px;
+    line-height: 0.92;
+    letter-spacing: -0.045em;
+    color: #F4EEE2;
+  }
+  .word span { color: #7C5CFF; }
+  .tag {
+    margin-top: 22px;
+    font-family: "Hanken Grotesk", sans-serif;
+    font-weight: 500;
+    font-size: 28px;
+    letter-spacing: -0.01em;
+    color: #F4EEE2;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .markhl {
+    background: #FFD84D;
+    color: #16132b;
+    font-weight: 600;
+    padding: 0 8px 2px;
+    border-radius: 3px;
+    transform: rotate(-0.6deg);
+  }
+</style>
+</head>
+<body>
+  <div class="card">
+    <div class="grain"></div>
+    <span class="spark" style="left:168px;top:92px;opacity:.85"></span>
+    <span class="spark" style="left:990px;top:128px;width:4px;height:4px;opacity:.6"></span>
+    <span class="spark" style="left:240px;top:210px;width:3px;height:3px;opacity:.5"></span>
+    <span class="spark" style="left:1040px;top:250px;opacity:.45"></span>
+    <span class="spark" style="left:120px;top:360px;width:4px;height:4px;background:#FFD84D;opacity:.7"></span>
+    <svg class="skyline" viewBox="0 0 1200 148" aria-hidden="true">
+      <g fill="#161230">
+        <rect x="0" y="108" width="70" height="40"/>
+        <rect x="18" y="78" width="36" height="70" rx="2"/>
+        <rect x="86" y="92" width="92" height="56"/>
+        <rect x="108" y="58" width="48" height="90" rx="2"/>
+        <rect x="196" y="84" width="28" height="64"/>
+        <rect x="230" y="100" width="80" height="48"/>
+        <rect x="328" y="70" width="42" height="78" rx="2"/>
+        <rect x="380" y="96" width="70" height="52"/>
+        <rect x="468" y="86" width="24" height="62"/>
+        <rect x="500" y="48" width="54" height="100" rx="2"/>
+        <rect x="566" y="100" width="90" height="48"/>
+        <rect x="670" y="76" width="34" height="72"/>
+        <rect x="714" y="92" width="78" height="56"/>
+        <rect x="808" y="64" width="46" height="84" rx="2"/>
+        <rect x="866" y="98" width="64" height="50"/>
+        <rect x="944" y="40" width="50" height="108" rx="2"/>
+        <rect x="1004" y="88" width="36" height="60"/>
+        <rect x="1048" y="102" width="88" height="46"/>
+        <rect x="1148" y="90" width="52" height="58"/>
+      </g>
+      <g fill="#FFD84D">
+        <rect x="122" y="72" width="7" height="7"/>
+        <rect x="134" y="72" width="7" height="7"/>
+        <rect x="122" y="86" width="7" height="7"/>
+        <rect x="134" y="86" width="7" height="7"/>
+        <rect x="342" y="84" width="6" height="6"/>
+        <rect x="354" y="84" width="6" height="6"/>
+        <rect x="516" y="62" width="6" height="6"/>
+        <rect x="530" y="62" width="6" height="6"/>
+        <rect x="516" y="76" width="6" height="6"/>
+        <rect x="822" y="78" width="7" height="7"/>
+        <rect x="836" y="78" width="7" height="7"/>
+        <rect x="958" y="54" width="6" height="6"/>
+        <rect x="972" y="54" width="6" height="6"/>
+        <rect x="958" y="68" width="6" height="6"/>
+      </g>
+      <g fill="#7C5CFF">
+        <rect x="204" y="96" width="8" height="10"/>
+        <rect x="682" y="90" width="8" height="10"/>
+        <rect x="1162" y="104" width="8" height="10"/>
+      </g>
+    </svg>
+    <div class="lockup">
+      <div class="eyebrow"><i></i>VIT Bhopal<i></i></div>
+      <svg class="mark" viewBox="0 0 32 32" aria-hidden="true">
+        <circle cx="16" cy="16" r="12.4" fill="none" stroke="#7C5CFF" stroke-width="1.7"/>
+        <circle cx="16" cy="16" r="10.15" fill="none" stroke="#F4EEE2" stroke-width="1.15" opacity="0.95"/>
+        <path fill="#F4EEE2" d="M 16.00 9.85 L 17.50 13.94 L 21.85 14.10 L 18.43 16.79 L 19.61 20.98 L 16.00 18.55 L 12.39 20.98 L 13.57 16.79 L 10.15 14.10 L 14.50 13.94 Z"/>
+      </svg>
+      <div class="word">Campus<span>LYT</span></div>
+      <div class="tag">Stay anonymous. <span class="markhl">Find your vibe.</span></div>
+    </div>
+  </div>
+</body>
+</html>
